@@ -14,18 +14,6 @@ This Zarf package deploys one Helm chart that creates ConfigMaps from complex YA
 - `charts/structured-configmap/templates/configmap.yaml`: Required app config ConfigMap.
 - `charts/structured-configmap/templates/configmap_1.yaml`: Optional host aliases ConfigMap.
 
-## Deploy App Config Only
-
-```bash
-zarf package create . --confirm
-
-APP_CONFIG_YAML="$(cat examples/app-config-variable.yaml)"
-
-zarf package deploy zarf-package-matrix-structured-configmap-*.tar.zst \
-  --confirm \
-  --set-variables APP_CONFIG_YAML="$APP_CONFIG_YAML"
-```
-
 ## Deploy App Config And Host Aliases
 
 ```bash
