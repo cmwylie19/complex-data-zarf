@@ -1,9 +1,5 @@
-{{- $hostAliasesYaml := trim .Values.zarfVars.hostAliasesYaml -}}
-{{- if $hostAliasesYaml }}
-{{- $hostAliases := fromYaml $hostAliasesYaml -}}
-{{- if hasPrefix "-" $hostAliasesYaml -}}
-{{- $hostAliases = fromYamlArray $hostAliasesYaml -}}
-{{- end -}}
+{{- if .Values.zarfVars.hostAliasesYaml }}
+{{- $hostAliases := fromYamlArray .Values.zarfVars.hostAliasesYaml -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
