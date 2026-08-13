@@ -1,0 +1,11 @@
+{{- $appConfig := fromYaml (required "APP_CONFIG_YAML must be provided" .Values.zarfVars.appConfigYaml) -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMap1.name | quote }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name | quote }}
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+data:
+  {{ .Values.configMap1.jsonKey }}: |
+{{ $appConfig | toPrettyJson | indent 4 }}

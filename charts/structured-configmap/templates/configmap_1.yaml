@@ -1,0 +1,17 @@
+{{- $hostAliasesYaml := trim .Values.zarfVars.hostAliasesYaml -}}
+{{- if $hostAliasesYaml }}
+{{- $hostAliases := fromYaml $hostAliasesYaml -}}
+{{- if hasPrefix "-" $hostAliasesYaml -}}
+{{- $hostAliases = fromYamlArray $hostAliasesYaml -}}
+{{- end -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMap2.name | quote }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name | quote }}
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+data:
+  {{ .Values.configMap2.jsonKey }}: |
+{{ $hostAliases | toPrettyJson | indent 4 }}
+{{- end }}

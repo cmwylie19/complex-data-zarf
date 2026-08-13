@@ -1,0 +1,11 @@
+configMap1:
+  name: matrix-structured-config-1
+  jsonKey: matrix-config.json
+
+configMap2:
+  name: matrix-structured-config-2
+  jsonKey: matrix-config.json
+
+zarfVars:
+  appConfigYaml: ""
+  hostAliasesYaml: ""

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: structured-configmap
+description: Render a highly structured JSON document into a Kubernetes ConfigMap.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

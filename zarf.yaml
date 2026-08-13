@@ -1,0 +1,30 @@
+kind: ZarfPackageConfig
+metadata:
+  name: matrix-structured-configmap
+  description: Render complex YAML from APP_CONFIG_YAML into a JSON ConfigMap.
+  version: 0.1.0
+
+variables:
+  - name: APP_CONFIG_YAML
+    description: Complex YAML object rendered into matrix-config.json inside the ConfigMap.
+    default: ""
+  - name: HOST_ALIASES_YAML
+    description: Host info that matrix needs
+    default: ""
+
+components:
+  - name: structured-configmap
+    required: true
+    charts:
+      - name: structured-configmap
+        version: 0.1.0
+        namespace: matrix-example
+        localPath: charts/structured-configmap
+
+        variables:
+          - name: APP_CONFIG_YAML
+            description: Complex YAML object rendered into matrix-config.json.
+            path: zarfVars.appConfigYaml
+          - name: HOST_ALIASES_YAML
+            description: Host info that matrix needs.
+            path: zarfVars.hostAliasesYaml

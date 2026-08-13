@@ -1,0 +1,73 @@
+appConfig:
+  matrix:
+    tenant:
+      id: default-tenant
+      displayName: Default Tenant
+      region: us-east-1
+      labels:
+        environment: dev
+        owner: platform
+    routing:
+      ingress:
+        host: matrix.example.local
+        tls:
+          enabled: false
+          secretName: ""
+      services:
+        names:
+          - name: api
+            port: 8080
+          - name: admin
+            port: 9090
+          - name: metrics
+            port: 9100
+          - name: health
+            port: 8081
+        api:
+          path: /api
+          timeoutMs: 5000
+          retries:
+            attempts: 2
+            backoffMs: 250
+        admin:
+          path: /admin
+          timeoutMs: 8000
+          retries:
+            attempts: 1
+            backoffMs: 500
+    features:
+      auditTrail: true
+      legacyVariableGate: chart-default
+      modules:
+        identity:
+          enabled: true
+          providers:
+            - name: local
+              priority: 10
+              scopes:
+                - read
+                - write
+        analytics:
+          enabled: false
+          sinks:
+            - type: stdout
+              samplingRate: 0.1
+    policy:
+      limits:
+        maxUsers: 100
+        maxProjects: 20
+      windows:
+        maintenance:
+          day: Sunday
+          start: "02:00"
+          durationMinutes: 90
+    integrations:
+      - name: inventory
+        enabled: true
+        endpoint: https://inventory.example.local
+        headers:
+          x-matrix-client: structured-configmap
+      - name: billing
+        enabled: false
+        endpoint: https://billing.example.local
+        headers: {}
